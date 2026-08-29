@@ -21,7 +21,7 @@ container.addEventListener("click", (e) => {
     }
     if (target.classList.contains('operator')) {
         updateOperator(target.textContent);
-        
+
         if (activeOperatorBtn) {
             activeOperatorBtn.classList.remove('active');
         }
@@ -42,7 +42,10 @@ function operate(num1, operator, num2) {
     if (operator === "+") return num1 + num2;
     else if (operator === "-") return num1 - num2;
     else if (operator === "*") return num1 * num2;
-    else if (operator === "/") return (num1 / num2).toFixed(2);
+    else if (operator === "/") {
+        if (num2 === 0) return "Math Error";
+        return parseFloat((num1 / num2).toFixed(2));
+    }
 };
 
 function updateFirstNum(num) {
@@ -52,16 +55,26 @@ function updateFirstNum(num) {
 };
 
 function updateSecondNum(num) {
-    if (secondNum === '' && num === '0') return;
+    if (activeOperatorBtn) {
+        activeOperatorBtn.classList.remove('active');
+    }
+    if (secondNum === '0') return;
     secondNum += num;
     display.textContent = secondNum;
 }
 
 function updateOperator(symbol) {
+    if (activeOperatorBtn && secondNum !== '') {
+        const answer = operate(firstNum, operator, secondNum);
+        firstNum = answer;
+        secondNum = '';
+        display.textContent = firstNum;
+    }
     operator = symbol;
 };
 
 function handleEqual() {
+    if (firstNum === '' || secondNum === '' || operator === '') return;
     const answer = operate(firstNum, operator, secondNum);
     display.textContent = answer;
 
