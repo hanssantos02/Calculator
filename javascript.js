@@ -1,6 +1,7 @@
 let firstNum = '';
 let secondNum = '';
 let operator = "";
+let activeOperatorBtn = null;
 
 const container = document.querySelector(".container");
 const display = document.querySelector(".display");
@@ -13,6 +14,15 @@ container.addEventListener("click", (e) => {
     if (target.classList.contains('nums')) {
         updateFirstNum(target.textContent);
     }
+    if (target.classList.contains('operator')) {
+        updateOperator(target.textContent);
+        
+        if (activeOperatorBtn) {
+            activeOperatorBtn.classList.remove('active');
+        }
+        target.classList.add('active');
+        activeOperatorBtn = target;
+    }
 });
 
 function operate(num1, operator, num2) {
@@ -23,9 +33,15 @@ function operate(num1, operator, num2) {
 };
 
 function updateFirstNum(num) {
+    if (firstNum === '' && num === '0') return;
     firstNum += num;
     display.textContent = firstNum;
 };
+
+function updateOperator(symbol) {
+    operator = symbol;
+};
+
 
 
 console.log(operate(firstNum, operator, secondNum));

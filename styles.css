@@ -89,3 +89,7 @@ button:active {
 .zero {
     grid-column: span 3;
 }
+
+.operator.active {
+    background-color: #b36f2e;
+}
