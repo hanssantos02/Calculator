@@ -28,9 +28,17 @@ container.addEventListener("click", (e) => {
         target.classList.add('active');
         activeOperatorBtn = target;
     }
+    if (target.classList.contains('equal')) {
+        handleEqual();
+    }
+    if (target.classList.contains('clear')) {
+        handleClear();
+    }
 });
 
 function operate(num1, operator, num2) {
+    num1 = Number(num1);
+    num2 = Number(num2);
     if (operator === "+") return num1 + num2;
     else if (operator === "-") return num1 - num2;
     else if (operator === "*") return num1 * num2;
@@ -53,6 +61,32 @@ function updateOperator(symbol) {
     operator = symbol;
 };
 
+function handleEqual() {
+    const answer = operate(firstNum, operator, secondNum);
+    display.textContent = answer;
+
+    if (activeOperatorBtn) {
+        activeOperatorBtn.classList.remove('active');
+        activeOperatorBtn = null;
+    }
+
+    firstNum = '';
+    secondNum = '';
+    operator = '';
+
+};
+
+function handleClear() {
+    display.textContent = '';
+    if (activeOperatorBtn) {
+        activeOperatorBtn.classList.remove('active');
+        activeOperatorBtn = null;
+    }
+
+    firstNum = '';
+    secondNum = '';
+    operator = '';
+};
 
 
 console.log(operate(firstNum, operator, secondNum));
