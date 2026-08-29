@@ -4,7 +4,7 @@ A functional calculator built with vanilla JavaScript, HTML, and CSS — no fram
 
 ## Live Demo
 
-🔗 [View live demo](#)
+🔗 [View live demo](https://hanssantos02.github.io/Calculator/)
 
 ## Features
 
