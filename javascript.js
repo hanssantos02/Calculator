@@ -12,7 +12,12 @@ container.addEventListener("click", (e) => {
     if (!target.matches('button')) return;
 
     if (target.classList.contains('nums')) {
-        updateFirstNum(target.textContent);
+        if (activeOperatorBtn) {
+            updateSecondNum(target.textContent);
+        }
+        else {
+            updateFirstNum(target.textContent);
+        }    
     }
     if (target.classList.contains('operator')) {
         updateOperator(target.textContent);
@@ -37,6 +42,12 @@ function updateFirstNum(num) {
     firstNum += num;
     display.textContent = firstNum;
 };
+
+function updateSecondNum(num) {
+    if (secondNum === '' && num === '0') return;
+    secondNum += num;
+    display.textContent = secondNum;
+}
 
 function updateOperator(symbol) {
     operator = symbol;
