@@ -20,6 +20,7 @@ container.addEventListener("click", (e) => {
         }    
     }
     if (target.classList.contains('operator')) {
+        if (firstNum === '') return;
         updateOperator(target.textContent);
 
         if (activeOperatorBtn) {
@@ -100,6 +101,3 @@ function handleClear() {
     secondNum = '';
     operator = '';
 };
-
-
-console.log(operate(firstNum, operator, secondNum));
